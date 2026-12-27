@@ -1,0 +1,312 @@
+.mg-shell,
+.mg-float {
+  --mg-primary: var(--margin-accent, #354ae0);
+  --mg-fg: var(--margin-ink, #192341);
+  --mg-light: var(--margin-muted, #56617a);
+  --mg-border: var(--margin-line, #dde2ed);
+  --mg-bg: var(--margin-surface, #fff);
+  --mg-soft: var(--margin-soft, #eef1ff);
+  font-family: var(--margin-font, system-ui, sans-serif);
+  color: var(--mg-fg);
+}
+.mg-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(336px, 384px);
+  align-items: start;
+  gap: clamp(32px, 6vw, 94px);
+}
+.mg-page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mg-page ::selection {
+  background: #fcdf76;
+  color: #191e39;
+}
+.mg-assistant,
+.mg-assistant *,
+.mg-float,
+.mg-float * {
+  box-sizing: border-box;
+}
+.mg-assistant {
+  background: var(--mg-bg);
+  border: 1px solid var(--mg-border);
+  border-radius: 20px;
+  position: sticky;
+  top: 24px;
+  box-shadow:
+    0 8px 36px #24356609,
+    0 2px 4px #24356607;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.mg-content {
+  padding: 21px 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mg-row,
+.mg-assistant button,
+.mg-icon,
+.mg-float,
+.mg-float button,
+.mg-empty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mg-row {
+  justify-content: space-between;
+}
+.mg-assistant :where(button:not(.aic-connect-button)),
+.mg-float button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  transition: background 0.15s;
+}
+.mg-assistant header {
+  padding: 18px 23px;
+  border-bottom: 1px solid var(--mg-border);
+  gap: 11px;
+}
+.mg-assistant h2 {
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  flex: 1;
+  margin: 0;
+}
+.mg-assistant :is(input, select, textarea) {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--mg-border);
+  background: var(--mg-bg);
+  color: inherit;
+  font: inherit;
+  width: 100%;
+}
+.mg-assistant textarea {
+  resize: vertical;
+}
+.mg-assistant .mg-icon {
+  color: var(--mg-primary);
+  background: var(--mg-soft);
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  border-radius: 10px;
+}
+.mg-shell button.mg-iconbtn {
+  border-radius: 7px;
+  color: var(--mg-light);
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.mg-label,
+.mg-meta,
+.mg-empty,
+.mg-assistant small {
+  font-size: 0.86rem;
+  font-weight: 540;
+  color: var(--mg-light);
+}
+.mg-label label {
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  font-weight: 780;
+}
+.mg-shell button.mg-link {
+  font-size: 0.84rem;
+  color: var(--mg-primary);
+  gap: 5px;
+}
+.mg-shell button.mg-link:hover {
+  text-decoration: underline;
+}
+.mg-assistant blockquote {
+  font: var(--margin-quote, 1.125rem/1.5 Georgia, serif);
+  margin: -4px 0 0;
+  border-inline-start: 3px solid var(--mg-primary);
+  padding: 2px 0 2px 15px;
+  white-space: pre-wrap;
+  max-height: 170px;
+  overflow: auto;
+}
+.mg-empty {
+  padding: 10px 0;
+}
+.mg-tasks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mg-shell .mg-tasks button,
+.mg-shell .mg-error button,
+.mg-shell .mg-suggest {
+  background: var(--mg-bg);
+  border: 1px solid var(--mg-border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  gap: 6px;
+  font-size: 0.865rem;
+}
+.mg-shell .mg-tasks button[aria-pressed='true'] {
+  color: var(--mg-primary);
+  border-color: currentColor;
+  background: var(--mg-soft);
+}
+.mg-shell .mg-tasks button:hover,
+.mg-shell .mg-iconbtn:hover,
+.mg-shell .mg-suggest:hover,
+.mg-shell .mg-error button:hover {
+  background: var(--mg-soft);
+  color: var(--mg-primary);
+}
+.mg-shell .mg-run {
+  padding: 13px;
+  background: var(--mg-primary);
+  color: var(--margin-on-accent, white);
+  border-radius: 11px;
+  font-size: 0.98rem;
+  gap: 9px;
+  min-height: 46px;
+}
+.mg-shell .mg-run:hover {
+  filter: brightness(0.94);
+}
+.mg-shell button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+.mg-meta {
+  font-size: 0.78rem;
+  gap: 10px;
+  margin-top: -3px;
+}
+.mg-meta button {
+  flex-shrink: 0;
+}
+.mg-assistant .mg-output,
+.mg-inspect,
+.mg-error {
+  background: var(--mg-soft);
+  padding: 14px 16px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+.mg-output strong {
+  margin-right: auto;
+}
+.mg-output p,
+.mg-error p {
+  font-size: 0.965rem;
+  line-height: 1.6;
+  margin: 7px 0 11px;
+}
+.mg-inspect pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.79rem/1.6 monospace;
+  margin: 12px 0 0;
+}
+.mg-lang,
+.mg-lang span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  font-size: 0.9rem;
+}
+.mg-lang select {
+  appearance: none;
+  padding-right: 35px;
+}
+.mg-lang svg {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+.mg-connection {
+  display: grid;
+  gap: 10px;
+}
+.mg-shell .mg-assistant .aic-connect-button {
+  border: 1px solid var(--mg-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.mg-shell .mg-assistant .aic-connect-mark {
+  width: 20px;
+}
+.mg-float {
+  position: fixed;
+  z-index: 1000;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #0c173337;
+  max-width: calc(100vw - 16px);
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 5px;
+  background: #182035;
+  color: #fff;
+}
+.mg-float button {
+  padding: 9px 10px;
+  font-size: 0.875rem;
+  border-radius: 8px;
+  gap: 6px;
+}
+.mg-float button:hover {
+  background: #344464;
+}
+.mg-shell :focus-visible,
+.mg-float button:focus-visible,
+.mg-page:focus-visible {
+  outline: 3px solid var(--mg-primary);
+  outline-offset: 2px;
+}
+.mg-shell summary {
+  cursor: pointer;
+}
+@media (max-width: 820px) {
+  .mg-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mg-shell > * {
+    width: 100%;
+  }
+  .mg-assistant {
+    position: static;
+    max-height: none;
+  }
+  .mg-float span {
+    display: none;
+  }
+  .mg-float button {
+    padding: 11px;
+  }
+  .mg-content {
+    padding: 18px;
+  }
+  .mg-assistant header {
+    padding: 14px 18px;
+  }
+}
