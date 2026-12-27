@@ -7,6 +7,8 @@ const mime = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.txt': 'text/plain',
+  '.png': 'image/png',
+  '.webm': 'video/webm',
   '.zip': 'application/zip',
 };
 const port = Number(process.env.PORT || 5173);

@@ -1,16 +1,31 @@
-# Margin
+# Margin · A reading assistant for React
 
-A reading assistant for React. Highlight a passage in an article, ask for an example and stay on the page. Margin gives the reader control over the exact passage and the account that answers. It uses [TensorPass AI Connect](https://github.com/tensorpass/aiconnect) in the browser.
+[Open the reader](https://hanishtharwani123.github.io/margin-ai-connect/) · [Watch the walkthrough](https://hanishtharwani123.github.io/margin-ai-connect/walkthrough.webm) · [Browse the source](https://hanishtharwani123.github.io/margin-ai-connect/source.html) · [Test results](https://github.com/hanishtharwani123/margin-ai-connect/actions/workflows/ci.yml)
 
-[Try the demo](https://margin-reading-lab-hanish.dancingepoch64.chatgpt.site/) · [Read the code online](https://margin-reading-lab-hanish.dancingepoch64.chatgpt.site/source.html) · [One-minute walkthrough](docs/REVIEW.md) · [Engineering guide](docs/ENGINEERING.md)
+A student reading about job queues wants to know what happens when thousands of submissions arrive together. With Margin, they can highlight a sentence and ask their question without leaving the article. The reader can check exactly which application messages go to [TensorPass AI Connect](https://github.com/tensorpass/aiconnect).
 
-## Try it
+[![Margin showing a selected sentence about job queues with an explanation in the reading panel](https://hanishtharwani123.github.io/margin-ai-connect/margin.png)](https://hanishtharwani123.github.io/margin-ai-connect/)
 
-The opening article asks what happens when thousands of students submit code at the same time. Click **Inspect request**, then **Explain passage**. Choose **Ask a follow-up**, select **What if workers fall behind?** and press **Ask question**. Change articles to start over.
+## Try it in a minute
 
-- **Sample mode** has 15 authored answers for three featured passages. It uses the SDK with a local session. It requires no login, sends no prompt over the network and clearly flags unsupported selections. The standalone HTML build opens in this mode.
-- **Live AI** uses the visitor's available AI Connect connection on a hosted page. Select any short passage or paste text. Use Explain, Summarize, Example, Translate or Ask. A connected provider may charge for usage. There is no automatic fallback to a sample answer.
-- **Developers** shows how to install the component, inspect the code and download this project. The demo is an independent integration by [Hanish Tharwani](https://github.com/hanishtharwani123), developed with AI assistance.
+1. Click **Explain passage** to see a local sample answer. Pick **Ask a follow-up** and **What if workers fall behind?**
+2. Open **Inspect request**. The selected paragraph and one completed turn are present. Neighboring paragraphs stay out. Click **Ask question**.
+3. Change articles. Notice the old answer disappears. Even a response arriving late from an earlier request cannot replace the new one.
+4. To try your own text, choose **Live AI** and use an available AI Connect session. A wallet or supported account may be required. Provider usage limits and charges can apply.
+
+The default **Sample mode** has 15 written answers across three articles, including Hindi translations. It uses a local ProviderSession with the SDK conversation runner. No login or network is needed for these answers after the page loads. Live requests never fall back to scripted answers. The walkthrough runs in Sample mode.
+
+## Where to look in the code
+
+| Question | Implementation |
+| --- | --- |
+| How does a site embed the assistant? | [React component and provider](src/index.tsx) |
+| What data reaches AI Connect? | [Message construction, 3-turn limit and guard](src/engine.ts) |
+| What if a request finishes after cancellation? | [Active request identity and abort handling](src/useReader.ts) |
+| How is the wallet connection tested? | [Real SDK with a simulated wallet](tests/dom.test.mjs) |
+| How does the reading experience work across browsers? | [Playwright scenarios](e2e/reader.spec.mjs) |
+
+[Engineering decisions](docs/ENGINEERING.md) · [Manual verification guide](docs/REVIEW.md)
 
 ## Build from source
 
@@ -65,10 +80,22 @@ Mount the provider once per client. The package is local and private to prevent 
 
 With no site key the shipped demo supports an available wallet or SDK web account. Hosted guest answers and TensorPass plan sign-in require a matching public site key. No provider secret belongs in this repository. For a verified host, set the build environment variable TENSORPASS_SITE_KEY to its public tpk_ value and run `npm run build`. The demo reads that variable at build time. A host app using the library can instead pass the public value as the siteKey option to AiConnect. Consult the [official site key instructions](https://github.com/tensorpass/aiconnect#the-site-key).
 
-The optional GitHub Pages workflow runs only on manual dispatch after a repository owner enables Pages with GitHub Actions. Configure the optional public variable for the actual Pages domain. The workflow never publishes the package to npm.
+GitHub Actions tests and deploys the static reader to Pages from main. It also supports manual dispatch. The optional repository variable TENSORPASS_SITE_KEY must match the Pages host. The workflow does not publish to npm.
 
 ## Verification
 
 `npm test` type-checks, builds both targets, runs Node and DOM integration tests, and exercises the single-file bundle. `npm run check:package` extracts the npm tarball into a temporary React consumer and checks its TypeScript API, CSS, browser bundle and Node ESM import against the installed peer dependencies. For a dependency check, use `npm audit`.
 
+Run the following after building to check the reader in Chromium, Firefox and WebKit, then capture the screenshot and captioned walkthrough from Chromium. The recording only uses the bundled articles and authored sample responses.
+
+```sh
+npx playwright install --with-deps chromium firefox webkit
+npm run test:browser
+npm run demo:record
+```
+
 See [engineering notes](docs/ENGINEERING.md) for limits, privacy and trade-offs. The [review guide](docs/REVIEW.md) distinguishes deterministic tests from the remaining real-account and device checks. The demo includes third-party license and notice text in build/licenses.txt and the standalone file.
+
+## Development disclosure
+
+An independent project by [Hanish Tharwani](https://github.com/hanishtharwani123). A coding agent implemented the React component, demo, tests, documentation and deployment workflow with Hanish directing the project and submission goals.

@@ -7,3 +7,5 @@ build
 coverage
 Margin.html
 .consumer-*
+test-results/
+playwright-report/

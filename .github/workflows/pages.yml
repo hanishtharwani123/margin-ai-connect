@@ -1,5 +1,8 @@
 name: Publish reading demo
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -23,6 +26,9 @@ jobs:
       - run: npm run build:demo
         env:
           TENSORPASS_SITE_KEY: ${{ vars.TENSORPASS_SITE_KEY }}
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - run: npm run demo:record
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

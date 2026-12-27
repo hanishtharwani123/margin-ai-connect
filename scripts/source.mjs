@@ -10,7 +10,17 @@ const sections = [
     'Reading lab',
     ['demo/app.tsx', 'demo/articles.ts', 'demo/illustration.tsx', 'demo/main.tsx', 'demo/page.css'],
   ],
-  ['Verification', ['tests/engine.test.mjs', 'tests/dom.test.mjs', 'scripts/check-package.mjs']],
+  [
+    'Verification',
+    [
+      'playwright.config.mjs',
+      'e2e/reader.spec.mjs',
+      'e2e/walkthrough.spec.mjs',
+      'tests/engine.test.mjs',
+      'tests/dom.test.mjs',
+      'scripts/check-package.mjs',
+    ],
+  ],
   ['Documentation', ['README.md', 'docs/REVIEW.md', 'docs/ENGINEERING.md']],
   [
     'Packaging',

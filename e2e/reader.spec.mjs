@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test';
+
+const button = (page, name) => page.getByRole('button', { name, exact: true });
+const result = (page) => page.locator('.mg-output p');
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await expect(button(page, 'Explain passage')).toBeEnabled();
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+});
+test('sample responses, follow-ups and storage need no network', async ({ page, context }) => {
+  const requests = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await context.setOffline(true);
+  await button(page, 'Explain passage').click();
+  await expect(button(page, 'Save answer')).toBeVisible();
+  await expect(result(page)).toContainText('each job');
+  await button(page, 'Ask a follow-up').click();
+  await button(page, 'What if workers fall behind?').click();
+  await button(page, 'Inspect request').click();
+  const messages = JSON.parse(await page.locator('.mg-inspect pre').innerText());
+  expect(messages.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'user']);
+  expect(JSON.stringify(messages)).not.toContain('thousand students');
+  await button(page, 'Ask question').click();
+  await expect(result(page)).toContainText('backlog');
+  await button(page, 'Save answer').click();
+  await page.getByRole('navigation').getByRole('button', { name: /Saved/ }).click();
+  await expect(page.locator('.note')).toContainText('backlog');
+  expect(requests.filter((url) => !url.endsWith('/favicon.ico'))).toEqual([]);
+  await context.setOffline(false);
+  await page.reload();
+  await page.getByRole('navigation').getByRole('button', { name: /Saved/ }).click();
+  await button(page, 'Remove saved answer 1').click();
+  await expect(page.locator('.note')).toHaveCount(0);
+});
+test('mouse selection respects article boundaries and sample limits', async ({ page }) => {
+  const p = page.locator('article > p').first();
+  const box = await p.boundingBox();
+  await page.mouse.move(box.x + 2, box.y + 15);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 170, box.y + 15, { steps: 12 });
+  await page.mouse.up();
+  await expect(button(page, 'Explain selection')).toBeVisible();
+  await button(page, 'Explain selection').click();
+  await expect(button(page, 'Explain passage')).toBeDisabled();
+  await expect(page.locator('.mg-assistant blockquote')).toContainText('magine');
+  await button(page, 'Restore passage').click();
+  await expect(button(page, 'Explain passage')).toBeEnabled();
+});
+test('changing the article forgets previous answers', async ({ page }) => {
+  await button(page, 'Explain passage').click();
+  await expect(button(page, 'Save answer')).toBeVisible();
+  await page.getByLabel('Choose article').selectOption('2');
+  await expect(result(page)).toHaveCount(0);
+  await expect(page.locator('.mg-assistant blockquote')).toContainText('idempotency');
+  await button(page, 'Example').click();
+  await button(page, 'Give an example').click();
+  await expect(result(page)).toContainText('reference number');
+});
+test('mobile reader, theme and developer guide fit the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await button(page, 'Use dark theme').click();
+  await button(page, 'Summarize').click();
+  await button(page, 'Summarize passage').click();
+  await expect(result(page)).toContainText('process it later');
+  const overflow = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+  expect(await overflow()).toBe(false);
+  await button(page, 'Developers').click();
+  await expect(page.getByRole('heading', { name: 'Build with Margin' })).toBeVisible();
+  expect(await overflow()).toBe(false);
+  await page.getByRole('link', { name: 'Browse source & tests' }).click();
+  await expect(page.getByRole('heading', { name: 'Inside Margin' })).toBeVisible();
+  expect(await overflow()).toBe(false);
+});

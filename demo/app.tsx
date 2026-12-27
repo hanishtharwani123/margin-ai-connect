@@ -324,7 +324,7 @@ export function App() {
             <Highlighter size={17} />
             <span>
               {live
-                ? 'Select a passage and choose an action. Your connected AI processes the request.'
+                ? 'Choose a passage and an action. Live requests go to your AI provider. Use public text only.'
                 : 'Try the highlighted passage with sample answers, or switch to live AI for any text.'}
             </span>
             {!live &&
@@ -415,8 +415,8 @@ export function App() {
         <p>
           <Info size={16} />
           {key
-            ? 'This deployment has a site key. Available connection options come from TensorPass.'
-            : 'This demo has no site key. Use AI Wallet or an available SDK sign-in option. Free site answers are unavailable.'}
+            ? 'TensorPass offers limited free answers when available. Use public text only. Your AI provider processes live requests.'
+            : 'Live AI needs your AI Wallet or an available sign-in option. Sample mode is free and works without an account.'}
         </p>
       </dialog>
     </>
